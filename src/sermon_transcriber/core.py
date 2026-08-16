@@ -16,14 +16,13 @@ import argparse
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 import traceback
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterable, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 # Portable defaults: state under cwd
 ROOT = Path.cwd()
@@ -613,7 +612,7 @@ def process_one(
         }
         log(f"  reusing existing lyrics ({len(segs)} segments)")
     else:
-        log(f"  transcribing…")
+        log("  transcribing…")
         t0 = time.time()
         segs, meta = transcribe(
             audio, model_size, device, compute_type, None, cpu_threads=cpu_threads

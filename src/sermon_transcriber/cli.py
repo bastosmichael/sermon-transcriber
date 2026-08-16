@@ -9,8 +9,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-from sermon_transcriber import __version__
-from sermon_transcriber import core
+from sermon_transcriber import __version__, core
 
 
 def _set_state_dir(path: Optional[str]) -> None:
@@ -133,7 +132,7 @@ def _build_core_argv(args: argparse.Namespace, continuous: bool) -> List[str]:
         argv += ["--start-after", args.start_after]
     # continuous loop is always on in core.main; limit disables multi-pass
     if not continuous and not args.limit:
-        # single pass: use huge limit after scan by setting limit 0 and... 
+        # single pass: use huge limit after scan by setting limit 0 and...
         # core always loops until empty. That's fine for process too.
         pass
     return argv
